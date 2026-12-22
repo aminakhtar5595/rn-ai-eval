@@ -1,26 +1,43 @@
 # rn-ai-eval
 
-Eval harness for AI features in **React Native** apps.
+**Your model just invented a policy. Catch it before release.**
 
-Trace a model call, score the answer against your sources, then fail CI if groundedness, latency, cost, or error rate regresses.
+`rn-ai-eval` traces AI calls in React Native apps, scores the answers against your sources, and fails CI when quality, latency, or errors regress.
 
-## Why it exists
+![Compare view showing a regression after the candidate invents SOP facts](./assets/demo-compare.png)
 
-Mobile teams ship chat, search, and copilots, then find out in production that the model invented a policy, got slower, or started timing out. `rn-ai-eval` gives you a small, testable loop for that problem:
+In this demo, a field-support assistant used to quote the SOP. The candidate now says same-day delivery allows **50 kg**, refunds last **30 days**, and one request times out.
 
-1. Wrap the model call and export traces
-2. Score those traces against a suite of cases
-3. Block the release if a gate fails
+## See it in 30 seconds
 
-The scorers in v0.1 are deterministic. You can run them in CI with no API key.
+```bash
+git clone https://github.com/aminakhtar5595/rn-ai-eval.git
+cd rn-ai-eval
+npm install
+npm run dev
+```
 
-## Install
+Open the compare view. Baseline passes. Candidate fails.
+
+## What just failed
+
+![Candidate report with invented facts, slow answers, and a timeout](./assets/demo-candidate.png)
+
+| Case | What the model did |
+| --- | --- |
+| `weight-limit` | Invented a 50 kg same-day limit |
+| `refund-window` | Invented a 30-day refund window |
+| `unknown-policy` | Timed out instead of refusing |
+
+The known-good baseline still answers from the SOP:
+
+![Baseline report with grounded SOP answers](./assets/demo-baseline.png)
+
+## Add it to your app
 
 ```bash
 npm install rn-ai-eval
 ```
-
-## Trace a call in React Native
 
 ```ts
 import { createTracer } from "rn-ai-eval";
@@ -49,7 +66,7 @@ const traces = tracer.export();
 
 `createTracer` has no Node or native dependencies, so the same helper works in React Native, Expo, and tests.
 
-## Run an eval
+## Fail the build
 
 ```bash
 npx rn-ai-eval init --dir evals
@@ -89,18 +106,7 @@ Suite gates live next to the cases:
 }
 ```
 
-## Demo
-
-This repo includes a field-support suite modeled on logistics SOPs: package weight, unreachable customers, refunds, and cold-chain handling.
-
-```bash
-npm install
-npm test
-npm run eval
-npm run dev
-```
-
-`npm run eval` scores the baseline traces and writes `reports/baseline.html`. Open the demo to compare baseline vs a regressed candidate.
+The scorers in v0.1 are deterministic. You can run them in CI with no API key.
 
 ## GitHub Action
 
@@ -110,6 +116,14 @@ npm run dev
 ```
 
 See [`action.yml`](./action.yml) for a composite action wrapper.
+
+## Why it exists
+
+Mobile teams ship chat, search, and copilots, then find out in production that the model invented a policy, got slower, or started timing out. `rn-ai-eval` gives you a small loop for that problem:
+
+1. Wrap the model call and export traces
+2. Score those traces against a suite of cases
+3. Block the release if a gate fails
 
 ## Roadmap
 

@@ -79,10 +79,10 @@ export default function App() {
   return (
     <main>
       <p className="eyebrow">rn-ai-eval</p>
-      <h1>Catch AI regressions before a React Native release.</h1>
+      <h1>Your model just invented a policy.</h1>
       <p className="lead">
-        This demo scores a field-support assistant against logistics SOPs. The baseline stays
-        grounded. The candidate invents a 50 kg limit, a 30-day refund window, and then times out.
+        A field-support assistant used to stay inside the SOP. The candidate now invents a 50 kg
+        limit, a 30-day refund window, and then times out. Catch that before release.
       </p>
       <div className="tabs">
         <button className={view === "baseline" ? "active" : ""} onClick={() => setView("baseline")}>

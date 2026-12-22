@@ -1,7 +1,7 @@
 {
   "name": "rn-ai-eval",
   "version": "0.1.0",
-  "description": "Eval harness for AI features in React Native apps. Trace latency, tokens, cost, and groundedness, then fail CI on regressions.",
+  "description": "See the AI regression before your React Native users do. Trace model calls, score groundedness, latency, and cost, then fail CI.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

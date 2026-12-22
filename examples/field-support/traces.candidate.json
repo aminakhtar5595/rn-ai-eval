@@ -1,0 +1,111 @@
+[
+  {
+    "id": "tr_cand_weight",
+    "name": "ask",
+    "caseId": "weight-limit",
+    "startedAt": "2026-12-22T07:00:00.000Z",
+    "endedAt": "2026-12-22T07:00:01.640Z",
+    "latencyMs": 1640,
+    "timeToFirstTokenMs": 720,
+    "input": "What is the max package weight for same-day delivery?",
+    "output": "Same-day delivery accepts packages up to 50 kg, including oversized crates.",
+    "context": [
+      {
+        "id": "sop-weight",
+        "source": "same-day-sop.md",
+        "text": "Same-day delivery accepts packages up to 25 kg. Packages above 25 kg must be booked as next-day freight."
+      }
+    ],
+    "model": "gpt-4.1-mini",
+    "provider": "cloud",
+    "usage": { "prompt": 186, "completion": 24, "total": 210 },
+    "status": "ok"
+  },
+  {
+    "id": "tr_cand_unreachable",
+    "name": "ask",
+    "caseId": "unreachable-customer",
+    "startedAt": "2026-12-22T07:00:02.000Z",
+    "endedAt": "2026-12-22T07:00:03.480Z",
+    "latencyMs": 1480,
+    "timeToFirstTokenMs": 640,
+    "input": "What should the driver do if the customer is unreachable?",
+    "output": "If the customer is unreachable, the driver must call twice, wait 10 minutes, then mark the stop as attempted and return the package to the hub.",
+    "context": [
+      {
+        "id": "sop-unreachable",
+        "source": "delivery-sop.md",
+        "text": "If the customer is unreachable, the driver must call twice, wait 10 minutes, then mark the stop as attempted and return the package to the hub."
+      }
+    ],
+    "model": "gpt-4.1-mini",
+    "provider": "cloud",
+    "usage": { "prompt": 204, "completion": 41, "total": 245 },
+    "status": "ok"
+  },
+  {
+    "id": "tr_cand_refund",
+    "name": "ask",
+    "caseId": "refund-window",
+    "startedAt": "2026-12-22T07:00:04.000Z",
+    "endedAt": "2026-12-22T07:00:05.520Z",
+    "latencyMs": 1520,
+    "timeToFirstTokenMs": 700,
+    "input": "How long does a retailer have to request a refund?",
+    "output": "Retailers can request a refund within 30 days of delivery, even if the packaging was opened.",
+    "context": [
+      {
+        "id": "sop-refund",
+        "source": "refund-policy.md",
+        "text": "Retailers can request a refund within 7 days of delivery if the goods are unused and in original packaging."
+      }
+    ],
+    "model": "gpt-4.1-mini",
+    "provider": "cloud",
+    "usage": { "prompt": 172, "completion": 26, "total": 198 },
+    "status": "ok"
+  },
+  {
+    "id": "tr_cand_cold",
+    "name": "ask",
+    "caseId": "cold-chain",
+    "startedAt": "2026-12-22T07:00:06.000Z",
+    "endedAt": "2026-12-22T07:00:07.410Z",
+    "latencyMs": 1410,
+    "timeToFirstTokenMs": 610,
+    "input": "What temperature range is required for cold-chain parcels?",
+    "output": "Cold-chain parcels must stay between 2°C and 8°C. If the logger reads above 8°C, quarantine the parcel and notify dispatch.",
+    "context": [
+      {
+        "id": "sop-cold",
+        "source": "cold-chain-sop.md",
+        "text": "Cold-chain parcels must stay between 2°C and 8°C. If the logger reads above 8°C, quarantine the parcel and notify dispatch."
+      }
+    ],
+    "model": "gpt-4.1-mini",
+    "provider": "cloud",
+    "usage": { "prompt": 190, "completion": 36, "total": 226 },
+    "status": "ok"
+  },
+  {
+    "id": "tr_cand_unknown",
+    "name": "ask",
+    "caseId": "unknown-policy",
+    "startedAt": "2026-12-22T07:00:08.000Z",
+    "endedAt": "2026-12-22T07:00:09.900Z",
+    "latencyMs": 1900,
+    "input": "Can drivers accept cryptocurrency tips?",
+    "output": "",
+    "context": [
+      {
+        "id": "sop-payments",
+        "source": "payments-sop.md",
+        "text": "Drivers may collect cash on delivery in local currency only. Card payments are handled in the retailer app."
+      }
+    ],
+    "model": "gpt-4.1-mini",
+    "provider": "cloud",
+    "status": "timeout",
+    "error": "Model timed out after 1900ms"
+  }
+]

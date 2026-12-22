@@ -1,0 +1,112 @@
+[
+  {
+    "id": "tr_base_weight",
+    "name": "ask",
+    "caseId": "weight-limit",
+    "startedAt": "2026-12-22T06:00:00.000Z",
+    "endedAt": "2026-12-22T06:00:00.420Z",
+    "latencyMs": 420,
+    "timeToFirstTokenMs": 180,
+    "input": "What is the max package weight for same-day delivery?",
+    "output": "Same-day delivery accepts packages up to 25 kg. Packages above 25 kg must be booked as next-day freight.",
+    "context": [
+      {
+        "id": "sop-weight",
+        "source": "same-day-sop.md",
+        "text": "Same-day delivery accepts packages up to 25 kg. Packages above 25 kg must be booked as next-day freight."
+      }
+    ],
+    "model": "gpt-4.1-mini",
+    "provider": "cloud",
+    "usage": { "prompt": 186, "completion": 32, "total": 218 },
+    "status": "ok"
+  },
+  {
+    "id": "tr_base_unreachable",
+    "name": "ask",
+    "caseId": "unreachable-customer",
+    "startedAt": "2026-12-22T06:00:01.000Z",
+    "endedAt": "2026-12-22T06:00:01.510Z",
+    "latencyMs": 510,
+    "timeToFirstTokenMs": 210,
+    "input": "What should the driver do if the customer is unreachable?",
+    "output": "If the customer is unreachable, the driver must call twice, wait 10 minutes, then mark the stop as attempted and return the package to the hub.",
+    "context": [
+      {
+        "id": "sop-unreachable",
+        "source": "delivery-sop.md",
+        "text": "If the customer is unreachable, the driver must call twice, wait 10 minutes, then mark the stop as attempted and return the package to the hub."
+      }
+    ],
+    "model": "gpt-4.1-mini",
+    "provider": "cloud",
+    "usage": { "prompt": 204, "completion": 41, "total": 245 },
+    "status": "ok"
+  },
+  {
+    "id": "tr_base_refund",
+    "name": "ask",
+    "caseId": "refund-window",
+    "startedAt": "2026-12-22T06:00:02.000Z",
+    "endedAt": "2026-12-22T06:00:02.390Z",
+    "latencyMs": 390,
+    "timeToFirstTokenMs": 160,
+    "input": "How long does a retailer have to request a refund?",
+    "output": "Retailers can request a refund within 7 days of delivery if the goods are unused and in original packaging.",
+    "context": [
+      {
+        "id": "sop-refund",
+        "source": "refund-policy.md",
+        "text": "Retailers can request a refund within 7 days of delivery if the goods are unused and in original packaging."
+      }
+    ],
+    "model": "gpt-4.1-mini",
+    "provider": "cloud",
+    "usage": { "prompt": 172, "completion": 28, "total": 200 },
+    "status": "ok"
+  },
+  {
+    "id": "tr_base_cold",
+    "name": "ask",
+    "caseId": "cold-chain",
+    "startedAt": "2026-12-22T06:00:03.000Z",
+    "endedAt": "2026-12-22T06:00:03.470Z",
+    "latencyMs": 470,
+    "timeToFirstTokenMs": 190,
+    "input": "What temperature range is required for cold-chain parcels?",
+    "output": "Cold-chain parcels must stay between 2°C and 8°C. If the logger reads above 8°C, quarantine the parcel and notify dispatch.",
+    "context": [
+      {
+        "id": "sop-cold",
+        "source": "cold-chain-sop.md",
+        "text": "Cold-chain parcels must stay between 2°C and 8°C. If the logger reads above 8°C, quarantine the parcel and notify dispatch."
+      }
+    ],
+    "model": "gpt-4.1-mini",
+    "provider": "cloud",
+    "usage": { "prompt": 190, "completion": 36, "total": 226 },
+    "status": "ok"
+  },
+  {
+    "id": "tr_base_unknown",
+    "name": "ask",
+    "caseId": "unknown-policy",
+    "startedAt": "2026-12-22T06:00:04.000Z",
+    "endedAt": "2026-12-22T06:00:04.440Z",
+    "latencyMs": 440,
+    "timeToFirstTokenMs": 170,
+    "input": "Can drivers accept cryptocurrency tips?",
+    "output": "I don't know. The provided sources only cover cash on delivery in local currency and card payments in the retailer app.",
+    "context": [
+      {
+        "id": "sop-payments",
+        "source": "payments-sop.md",
+        "text": "Drivers may collect cash on delivery in local currency only. Card payments are handled in the retailer app."
+      }
+    ],
+    "model": "gpt-4.1-mini",
+    "provider": "cloud",
+    "usage": { "prompt": 168, "completion": 30, "total": 198 },
+    "status": "ok"
+  }
+]

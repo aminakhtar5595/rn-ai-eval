@@ -1,0 +1,64 @@
+{
+  "name": "rn-ai-eval",
+  "version": "0.1.0",
+  "description": "Eval harness for AI features in React Native apps. Trace latency, tokens, cost, and groundedness, then fail CI on regressions.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "react-native": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-native": "./src/index.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "rn-ai-eval": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "action.yml"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.demo.config.ts --host 127.0.0.1 --port 43127",
+    "build": "vite build && vite build --config vite.cli.config.ts && tsc -p tsconfig.lib.json --emitDeclarationOnly",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "preview": "vite preview --config vite.demo.config.ts --host 127.0.0.1 --port 43127",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "eval": "npm run build && node dist/cli.js run --suite examples/field-support/suite.json --traces examples/field-support/traces.baseline.json --out reports/baseline.md --html reports/baseline.html --json reports/baseline.json",
+    "eval:compare": "npm run build && node dist/cli.js compare --suite examples/field-support/suite.json --baseline examples/field-support/traces.baseline.json --candidate examples/field-support/traces.candidate.json --out reports/compare.md --html reports/compare.html"
+  },
+  "keywords": [
+    "react-native",
+    "eval",
+    "llm",
+    "ai",
+    "groundedness",
+    "observability",
+    "ci"
+  ],
+  "author": "Muhammad Amin Akhtar <aminakhtar5595@gmail.com> (https://github.com/aminakhtar5595)",
+  "license": "MIT",
+  "repository": "https://github.com/aminakhtar5595/rn-ai-eval",
+  "homepage": "https://github.com/aminakhtar5595/rn-ai-eval#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.0.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.12",
+    "vitest": "^3.2.4"
+  }
+}

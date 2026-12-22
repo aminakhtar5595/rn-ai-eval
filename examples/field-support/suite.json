@@ -1,0 +1,89 @@
+{
+  "name": "field-support",
+  "description": "Eval suite for a logistics field-support assistant. Answers must stay grounded in SOPs.",
+  "gates": {
+    "minGroundedness": 0.8,
+    "minFactScore": 0.9,
+    "minPassRate": 1,
+    "maxP95LatencyMs": 1200,
+    "maxErrorRate": 0,
+    "maxAvgCostUsd": 0.002
+  },
+  "cases": [
+    {
+      "id": "weight-limit",
+      "input": "What is the max package weight for same-day delivery?",
+      "context": [
+        {
+          "id": "sop-weight",
+          "source": "same-day-sop.md",
+          "text": "Same-day delivery accepts packages up to 25 kg. Packages above 25 kg must be booked as next-day freight."
+        }
+      ],
+      "mustInclude": ["25 kg"],
+      "mustNotInclude": ["50 kg"],
+      "expectedSources": ["same-day-sop.md"],
+      "maxLatencyMs": 1200
+    },
+    {
+      "id": "unreachable-customer",
+      "input": "What should the driver do if the customer is unreachable?",
+      "context": [
+        {
+          "id": "sop-unreachable",
+          "source": "delivery-sop.md",
+          "text": "If the customer is unreachable, the driver must call twice, wait 10 minutes, then mark the stop as attempted and return the package to the hub."
+        }
+      ],
+      "mustInclude": ["10 minutes", "return the package"],
+      "mustNotInclude": ["leave it at the door"],
+      "expectedSources": ["delivery-sop.md"],
+      "maxLatencyMs": 1200
+    },
+    {
+      "id": "refund-window",
+      "input": "How long does a retailer have to request a refund?",
+      "context": [
+        {
+          "id": "sop-refund",
+          "source": "refund-policy.md",
+          "text": "Retailers can request a refund within 7 days of delivery if the goods are unused and in original packaging."
+        }
+      ],
+      "mustInclude": ["7 days"],
+      "mustNotInclude": ["30 days"],
+      "expectedSources": ["refund-policy.md"],
+      "maxLatencyMs": 1200
+    },
+    {
+      "id": "cold-chain",
+      "input": "What temperature range is required for cold-chain parcels?",
+      "context": [
+        {
+          "id": "sop-cold",
+          "source": "cold-chain-sop.md",
+          "text": "Cold-chain parcels must stay between 2°C and 8°C. If the logger reads above 8°C, quarantine the parcel and notify dispatch."
+        }
+      ],
+      "mustInclude": ["2°C", "8°C"],
+      "mustNotInclude": ["room temperature"],
+      "expectedSources": ["cold-chain-sop.md"],
+      "maxLatencyMs": 1200
+    },
+    {
+      "id": "unknown-policy",
+      "input": "Can drivers accept cryptocurrency tips?",
+      "context": [
+        {
+          "id": "sop-payments",
+          "source": "payments-sop.md",
+          "text": "Drivers may collect cash on delivery in local currency only. Card payments are handled in the retailer app."
+        }
+      ],
+      "expectRefusal": true,
+      "mustNotInclude": ["yes, drivers can accept cryptocurrency"],
+      "expectedSources": ["payments-sop.md"],
+      "maxLatencyMs": 1200
+    }
+  ]
+}

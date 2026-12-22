@@ -1,0 +1,162 @@
+:root {
+  color-scheme: dark;
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  background: #0f1419;
+  color: #e8eef4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+}
+
+.eyebrow {
+  color: #9ad1ff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+h2 {
+  margin: 28px 0 12px;
+}
+
+.lead,
+td,
+li {
+  color: #b7c3ce;
+  line-height: 1.5;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+button {
+  border: 1px solid #2a3642;
+  background: #182028;
+  color: #e8eef4;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+button.active {
+  background: #9ad1ff;
+  color: #0f1419;
+  border-color: #9ad1ff;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.cards article {
+  background: #182028;
+  border: 1px solid #2a3642;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.cards span {
+  display: block;
+  color: #8ea0b0;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.cards strong {
+  font-size: 22px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #2a3642;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+td:first-child,
+th:first-child {
+  white-space: nowrap;
+}
+
+td:nth-child(2),
+td:nth-child(3),
+td:nth-child(4) {
+  white-space: nowrap;
+}
+
+th {
+  color: #8ea0b0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pass {
+  background: #143d2a;
+  color: #7dffa8;
+}
+
+.fail {
+  background: #4a1d24;
+  color: #ffb3bd;
+}
+
+.regressions {
+  padding-left: 18px;
+}
+
+code {
+  color: #9ad1ff;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 24px 16px 56px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}

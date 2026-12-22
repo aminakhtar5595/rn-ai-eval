@@ -1,0 +1,30 @@
+name: RN AI Eval
+description: Score AI traces from a React Native app and fail on quality, latency, or cost regressions.
+inputs:
+  suite:
+    description: Path to the eval suite JSON
+    required: true
+  traces:
+    description: Path to traces JSON. Used by the run command.
+    required: false
+  baseline:
+    description: Path to baseline traces. Used with candidate for compare.
+    required: false
+  candidate:
+    description: Path to candidate traces. Used with baseline for compare.
+    required: false
+  html:
+    description: Optional HTML report path
+    required: false
+    default: reports/rn-ai-eval.html
+runs:
+  using: composite
+  steps:
+    - name: Run eval
+      if: ${{ inputs.traces != '' }}
+      shell: bash
+      run: npx rn-ai-eval run --suite "${{ inputs.suite }}" --traces "${{ inputs.traces }}" --html "${{ inputs.html }}"
+    - name: Compare traces
+      if: ${{ inputs.baseline != '' && inputs.candidate != '' }}
+      shell: bash
+      run: npx rn-ai-eval compare --suite "${{ inputs.suite }}" --baseline "${{ inputs.baseline }}" --candidate "${{ inputs.candidate }}" --html "${{ inputs.html }}"
